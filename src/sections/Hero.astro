@@ -73,7 +73,7 @@ const booking = site.booking
   }
   .hr-blob::before { content: ''; position: absolute; inset: 9% 12% auto auto; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--blush); }
   @keyframes blob { 50% { border-radius: 56% 44% 0 0 / 48% 58% 0 0; } 100% { border-radius: 44% 56% 0 0 / 60% 46% 0 0; } }
-  .hr-person { position: absolute; left: 50%; bottom: -14px; height: 92%; width: auto; max-width: none; translate: -50% 0; transform-origin: 50% 100%; filter: drop-shadow(0 26px 34px rgba(185, 121, 139, 0.35)); }
+  .hr-person { position: absolute; left: 50%; bottom: -14px; height: 92%; width: auto; max-width: none; transform-origin: 50% 100%; filter: drop-shadow(0 26px 34px rgba(185, 121, 139, 0.35)); }
 
   @media (max-width: 760px) {
     .hero { padding-top: 96px; }
@@ -99,6 +99,7 @@ const booking = site.booking
 
   // portrait leans toward the cursor
   const person = document.querySelector<HTMLElement>('.hr-person')!
+  gsap.set(person, { xPercent: -50 }) // centers the photo; stays a % so it works before the image loads
   const lean = gsap.quickTo(person, 'rotation', { duration: 0.8, ease: 'power3.out' })
   const shift = gsap.quickTo(person, 'x', { duration: 0.8, ease: 'power3.out' })
   addEventListener('pointermove', (e) => {
