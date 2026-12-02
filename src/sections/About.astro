@@ -45,6 +45,7 @@ const stats = [
       <div class="ab-stats">
         {stats.map((s) => <div class="ab-stat"><b>{s.value}</b><span>{s.label}</span></div>)}
       </div>
+      <a class="btn btn-rose ab-more" href="/about">More about me</a>
     </div>
   </div>
 </section>
@@ -68,6 +69,7 @@ const stats = [
   .ab-stat:hover { translate: 0 -4px; rotate: -1deg; background: var(--blush-soft); }
   .ab-stat b { font-family: var(--display); font-weight: 800; font-size: var(--fs-lg); line-height: 1; color: var(--rose-d); }
   .ab-stat span { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
+  .ab-more { margin-top: 28px; }
 
   @media (max-width: 760px) {
     .stack { width: 82%; min-height: 0; aspect-ratio: 4 / 5.2; align-self: center; margin: 0 auto 50px; }

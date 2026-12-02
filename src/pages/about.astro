@@ -1,0 +1,80 @@
+---
+/* About Me page (/about). Linked from the "More about me" button in src/sections/About.astro.
+   Reuses the Contact and Footer sections from the home page. */
+import Base from '../layouts/Base.astro'
+import ThemeToggle from '../features/ThemeToggle.astro'
+import Squiggle from '../components/Squiggle.astro'
+import Contact from '../sections/Contact.astro'
+import Footer from '../sections/Footer.astro'
+import { site } from '../config/site'
+
+const story = [
+  `Hi! I'm ${site.full}, but you can call me ${site.name}. I'm a freelance Web Designer and WordPress Developer working across EST, PHT and Australian time (AEST).`,
+  'I did not start in web design. I studied Petroleum Engineering at Palawan State University, then worked as an AutoCAD Operator for oil and gas plants. That is where my interest in software and technology started.',
+  'From there I moved into tech virtual assistance, redesigning a client site and setting up an employee management portal and app. Today I build and look after WordPress sites, booking systems, dashboards and portals for small businesses and service providers.',
+]
+const values = [
+  { title: 'Easy to update', text: 'Sites you can edit on your own, without calling a developer for every change.' },
+  { title: 'Built to convert', text: 'Clear pages and booking flows that turn visitors into inquiries and sales.' },
+  { title: 'Fast and checked', text: 'Every site is tested for speed, mobile and broken links before launch.' },
+]
+const roles = ['Web Designer', 'WordPress Developer', 'Automation Specialist', 'In Progress Full Stack Developer']
+---
+<Base title={`About | ${site.title}`}>
+  <header class="am-bar wrap" id="top">
+    <a href="/" class="am-brand"><img src={site.avatar} alt="" /><span>{site.name.toUpperCase()}<em>.</em></span></a>
+    <ThemeToggle />
+    <a href="/" class="btn btn-line am-back">Back to home</a>
+  </header>
+
+  <main>
+    <section class="section am-intro">
+      <div class="wrap am-grid">
+        <div>
+          <span class="pill">About me</span>
+          <h1 class="h2">The person <span class="hl">behind the sites<Squiggle /></span></h1>
+          {story.map((p) => <p class="lead">{p}</p>)}
+          <ul class="am-roles">
+            {roles.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+        <img class="am-photo" src={site.photo} alt={`Portrait of ${site.full}`} />
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="wrap">
+        <span class="pill">How I work</span>
+        <h2 class="h2">What you can <span class="hl">expect<Squiggle /></span></h2>
+        <div class="am-values">
+          {values.map((v) => <div class="am-value"><h3>{v.title}</h3><p>{v.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <Contact id="contact" />
+  </main>
+  <Footer id="footer" />
+</Base>
+
+<style>
+  .am-bar { display: flex; align-items: center; gap: 14px; padding-block: 22px; }
+  .am-brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-family: var(--display); font-weight: 800; font-size: var(--fs-md); letter-spacing: -0.02em; }
+  .am-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rose); }
+  .am-brand em { color: var(--rose); font-style: normal; }
+  .am-intro { padding-top: clamp(40px, 6vh, 70px); }
+  .am-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .am-photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; background: var(--blush-soft); }
+  .am-roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .am-roles li { padding: 6px 14px; border-radius: 99px; background: var(--blush-soft); color: var(--rose-d); font-size: var(--fs-xs); font-weight: 600; }
+  .am-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+  .am-value { padding: 26px; border-radius: 22px; background: var(--surface); }
+  .am-value h3 { font-family: var(--display); font-weight: 800; font-size: var(--fs-md); color: var(--rose-d); }
+  .am-value p { margin-top: 8px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .am-back { display: none; }
+    .am-grid, .am-values { grid-template-columns: minmax(0, 1fr); }
+    .am-photo { max-width: 360px; justify-self: center; }
+  }
+</style>
