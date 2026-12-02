@@ -22,10 +22,9 @@ const flip = (i: number) => wide(i) && Math.floor(i / 3) % 2 === 1
   <Wave flip />
   <div class="wrap">
     <div class="sec-head">
-      <span class="pill">Selected work</span>
-      <h2 class="h2">Things I've <span class="hl">made<Squiggle /></span></h2>
-      <p class="note sec-note">scroll to tidy up the table</p>
+      <h2 class="h2">Projects I've <span class="hl">made<Squiggle /></span></h2>
     </div>
+    <span class="note sec-note">Built with purpose</span>
     <div class="wk-cards">
       {projects.map((p, i) => (
         <article class:list={['wk-card', { 'wk-wide': wide(i), 'wk-flip': flip(i) }]}>
