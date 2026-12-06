@@ -5,8 +5,8 @@ import { site } from '../config/site'
 import Squiggle from '../components/Squiggle.astro'
 import Wave from '../components/Wave.astro'
 
-interface Props { id: string; more?: boolean } // more = show the "More about me" button
-const { id, more = true } = Astro.props
+interface Props { id: string; more?: boolean; statsOnly?: boolean } // more = show the "More about me" button; statsOnly = only the four number cards
+const { id, more = true, statsOnly = false } = Astro.props
 
 const cards = [
   { photo: '/img/photo-1.svg', role: 'Web Designer' },
@@ -26,6 +26,16 @@ const stats = [
 
 ]
 ---
+{statsOnly ? (
+<section class="about section tint" id={id}>
+  <Wave />
+  <div class="wrap">
+    <div class="ab-stats ab-row">
+      {stats.map((s) => <div class="ab-stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+    </div>
+  </div>
+</section>
+) : (
 <section class="about section tint" id={id}>
   <Wave />
   <div class="wrap ab-grid">
@@ -39,7 +49,6 @@ const stats = [
       <span class="stack-hint note">click to see my other roles</span>
     </div>
     <div class="ab-copy">
-      <span class="pill">About me</span>
       <h2 class="h2">A little <span class="hl">about me<Squiggle /></span></h2>
       {paragraphs.map((p) => <p class="lead">{p}</p>)}
       <div class="ab-stats">
@@ -49,6 +58,7 @@ const stats = [
     </div>
   </div>
 </section>
+)}
 
 <style>
   .ab-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
@@ -70,16 +80,19 @@ const stats = [
   .ab-stat b { font-family: var(--display); font-weight: 800; font-size: var(--fs-lg); line-height: 1; color: var(--rose-d); }
   .ab-stat span { font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
   .ab-more { margin-top: 28px; }
+  .ab-row { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
 
   @media (max-width: 760px) {
     .stack { width: 82%; min-height: 0; aspect-ratio: 4 / 5.2; align-self: center; margin: 0 auto 50px; }
     .ab-grid { grid-template-columns: 1fr; }
+    .ab-row { grid-template-columns: 1fr 1fr; }
   }
 </style>
 
 <script>
   import { gsap } from '../lib/motion'
-  const stack = document.querySelector<HTMLElement>('.stack')!
+  const stack = document.querySelector<HTMLElement>('.stack')
+  if (stack) { // the stats-only version has no photo stack
   const cards = [...stack.querySelectorAll<HTMLElement>('.stack-card')]
   let order = cards.map((_, i) => i)
   const paint = () => cards.forEach((el) => {
@@ -99,5 +112,6 @@ const stats = [
   stack.addEventListener('keydown', (e) => e.key === 'Enter' && next())
   gsap.from(cards, { y: 80, opacity: 0, stagger: 0.12, duration: 1.1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.about', start: 'top 72%' } })
   gsap.from('.ab-copy > *', { y: 40, opacity: 0, stagger: 0.1, duration: 1.1, scrollTrigger: { trigger: '.ab-copy', start: 'top 80%' } })
+  }
   gsap.from('.ab-stat', { y: 40, opacity: 0, scale: 0.9, stagger: 0.08, duration: 0.9, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.ab-stats', start: 'top 88%' } })
 </script>

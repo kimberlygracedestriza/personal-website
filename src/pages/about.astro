@@ -33,7 +33,6 @@ const roles = ['Web Designer', 'WordPress Developer', 'Automation Specialist', '
     <section class="section am-intro">
       <div class="wrap am-grid">
         <div>
-          <span class="pill">About me</span>
           <h1 class="h2">The person <span class="hl">behind the sites<Squiggle /></span></h1>
           {story.map((p) => <p class="lead">{p}</p>)}
           <ul class="am-roles">
@@ -44,13 +43,12 @@ const roles = ['Web Designer', 'WordPress Developer', 'Automation Specialist', '
       </div>
     </section>
 
-    <About id="about" more={false} />
+    <About id="about" statsOnly />
     <Journey id="journey" />
     <Milestones id="milestones" />
 
     <section class="section tint">
       <div class="wrap">
-        <span class="pill">How I work</span>
         <h2 class="h2">What you can <span class="hl">expect<Squiggle /></span></h2>
         <div class="am-values">
           {values.map((v) => <div class="am-value"><h3>{v.title}</h3><p>{v.text}</p></div>)}
