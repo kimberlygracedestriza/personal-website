@@ -6,7 +6,7 @@ import { site } from '../config/site'
 import { sections } from '../config/sections'
 import ThemeToggle from './ThemeToggle.astro'
 
-const links = sections.filter((s) => s.nav).map((s) => ({ label: s.nav!, href: `#${s.id}` }))
+const links = sections.filter((s) => s.nav).map((s) => ({ label: s.nav!, href: s.href ?? `#${s.id}` }))
 ---
 <header class="nav" id="nav">
   <a href="#top" class="nav-brand"><img src={site.avatar} alt="" /><span>{site.name.toUpperCase()}<em>.</em></span></a>

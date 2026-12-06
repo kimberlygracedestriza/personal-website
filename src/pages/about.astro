@@ -4,12 +4,14 @@
 import Base from '../layouts/Base.astro'
 import ThemeToggle from '../features/ThemeToggle.astro'
 import Squiggle from '../components/Squiggle.astro'
+import About from '../sections/About.astro'
+import Journey from '../sections/Journey.astro'
+import Milestones from '../sections/Milestones.astro'
 import Contact from '../sections/Contact.astro'
 import Footer from '../sections/Footer.astro'
 import { site } from '../config/site'
 
 const story = [
-  `Hi! I'm ${site.full}, but you can call me ${site.name}. I'm a freelance Web Designer and WordPress Developer working across EST, PHT and Australian time (AEST).`,
   'I did not start in web design. I studied Petroleum Engineering at Palawan State University, then worked as an AutoCAD Operator for oil and gas plants. That is where my interest in software and technology started.',
   'From there I moved into tech virtual assistance, redesigning a client site and setting up an employee management portal and app. Today I build and look after WordPress sites, booking systems, dashboards and portals for small businesses and service providers.',
 ]
@@ -41,6 +43,10 @@ const roles = ['Web Designer', 'WordPress Developer', 'Automation Specialist', '
         <img class="am-photo" src={site.photo} alt={`Portrait of ${site.full}`} />
       </div>
     </section>
+
+    <About id="about" more={false} />
+    <Journey id="journey" />
+    <Milestones id="milestones" />
 
     <section class="section tint">
       <div class="wrap">

@@ -5,8 +5,8 @@ import { site } from '../config/site'
 import Squiggle from '../components/Squiggle.astro'
 import Wave from '../components/Wave.astro'
 
-interface Props { id: string }
-const { id } = Astro.props
+interface Props { id: string; more?: boolean } // more = show the "More about me" button
+const { id, more = true } = Astro.props
 
 const cards = [
   { photo: '/img/photo-1.svg', role: 'Web Designer' },
@@ -45,7 +45,7 @@ const stats = [
       <div class="ab-stats">
         {stats.map((s) => <div class="ab-stat"><b>{s.value}</b><span>{s.label}</span></div>)}
       </div>
-      <a class="btn btn-rose ab-more" href="/about">More about me</a>
+      {more && <a class="btn btn-rose ab-more" href="/about">More about me</a>}
     </div>
   </div>
 </section>
