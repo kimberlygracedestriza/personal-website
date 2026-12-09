@@ -10,7 +10,7 @@ export const sections: Section[] = [
   { file: 'Hero', id: 'top' },
   { file: 'Work', id: 'work', nav: 'Work' },
   { file: 'About', id: 'about', nav: 'About', href: '/about' },
-  { file: 'Skills', id: 'skills', nav: 'Toolbox' },
+  { file: 'Skills', id: 'skills', nav: 'Industries' },
   { file: 'Contact', id: 'contact' },
   { file: 'Footer', id: 'footer' },
 ]
