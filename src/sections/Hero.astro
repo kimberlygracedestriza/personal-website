@@ -81,32 +81,47 @@ const booking = site.booking
     .hr-name { margin: 10px 0 18px; }
     .hr-visual { height: 60vh; margin-top: 18px; }
     .hr-copy { padding-bottom: 0; }
+    .hr-person { translate: -50% 0; } /* centered by CSS here; GSAP does it on desktop */
+    .hr-blob { animation: none; }
   }
 </style>
 
 <script>
   import { gsap, onReady } from '../lib/motion'
 
+  const mm = gsap.matchMedia()
   onReady(() => {
-    gsap.timeline()
-      .from('.hr-hello', { y: 20, opacity: 0, duration: 0.8 })
-      .from('.hr-name .ch', { yPercent: 110, rotate: 8, stagger: 0.05, duration: 1.1 }, 0.1)
-      .to('.hr-name .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.6)
-      .from('.hr-sub, .hr-counts, .hr-ctas', { y: 30, opacity: 0, stagger: 0.1, duration: 1 }, 0.4)
-      .from('.hr-blob', { scale: 0.6, opacity: 0, duration: 1.4, ease: 'elastic.out(1, 0.7)' }, 0.1)
-      .from('.hr-person', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0.3)
+    // phones: the hero is plain, always-visible HTML. Only the underline animates.
+    // (iPhone Safari could leave the animated text and portrait unpainted.)
+    mm.add('(max-width: 760px), (prefers-reduced-motion: reduce)', () => {
+      gsap.to('.hr-name .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
+    })
+    mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline()
+        .from('.hr-hello', { y: 20, opacity: 0, duration: 0.8 })
+        .from('.hr-name .ch', { yPercent: 110, rotate: 8, stagger: 0.05, duration: 1.1 }, 0.1)
+        .to('.hr-name .squiggle path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.6)
+        .from('.hr-sub, .hr-counts, .hr-ctas', { y: 30, opacity: 0, stagger: 0.1, duration: 1 }, 0.4)
+        .from('.hr-blob', { scale: 0.6, opacity: 0, duration: 1.4, ease: 'elastic.out(1, 0.7)' }, 0.1)
+        .from('.hr-person', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0.3)
+    })
   })
 
-  // portrait leans toward the cursor
-  const person = document.querySelector<HTMLElement>('.hr-person')!
-  gsap.set(person, { xPercent: -50 }) // centers the photo; stays a % so it works before the image loads
-  const lean = gsap.quickTo(person, 'rotation', { duration: 0.8, ease: 'power3.out' })
-  const shift = gsap.quickTo(person, 'x', { duration: 0.8, ease: 'power3.out' })
-  addEventListener('pointermove', (e) => {
-    const r = person.getBoundingClientRect()
-    const k = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.1))
-    lean(k * 6); shift(k * 14)
+  // desktop only: portrait leans toward the cursor and drifts on scroll
+  mm.add('(min-width: 761px)', () => {
+    const person = document.querySelector<HTMLElement>('.hr-person')!
+    gsap.set(person, { xPercent: -50 }) // centers the photo; stays a % so it works before the image loads
+    const lean = gsap.quickTo(person, 'rotation', { duration: 0.8, ease: 'power3.out' })
+    const shift = gsap.quickTo(person, 'x', { duration: 0.8, ease: 'power3.out' })
+    const move = (e: PointerEvent) => {
+      const r = person.getBoundingClientRect()
+      const k = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.1))
+      lean(k * 6); shift(k * 14)
+    }
+    const leave = () => { lean(0); shift(0) }
+    addEventListener('pointermove', move)
+    document.addEventListener('pointerleave', leave)
+    gsap.to('.hr-visual', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave) }
   })
-  document.addEventListener('pointerleave', () => { lean(0); shift(0) })
-  gsap.to('.hr-visual', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
 </script>

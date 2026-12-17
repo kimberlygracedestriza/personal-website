@@ -18,4 +18,13 @@
     50% { left: 100%; top: 100%; }
     75% { left: 0%; top: 100%; }
   }
+  /* phones: the gradients are already soft, so skip the costly full-screen blur and movement */
+  @media (max-width: 760px) {
+    .mesh { filter: none; }
+    .mesh i { animation: none; }
+    .mesh i:nth-child(1) { left: 0; top: 0; }
+    .mesh i:nth-child(2) { left: 100%; top: 25%; }
+    .mesh i:nth-child(3) { left: 100%; top: 100%; }
+    .mesh i:nth-child(4) { left: 0; top: 75%; }
+  }
 </style>
